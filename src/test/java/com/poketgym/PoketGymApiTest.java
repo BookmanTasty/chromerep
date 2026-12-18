@@ -224,13 +224,13 @@ class PoketGymApiTest {
         assertTrue(rulesJson.contains("Combat Awareness"));
         assertTrue(rulesJson.contains("Netrunner"));
 
-        // 2. Agent-First passwordless self-registration (returns pgym_ API key + magicLoginUrl + temporaryPassword)
+        // 2. Agent-First passwordless self-registration (returns pgym_ API key + magicLoginUrl)
         String mcpEmail = "agent-" + UUID.randomUUID().toString().substring(0, 8) + "@nightcity.net";
         String regJson = mcpTools.registerEdgerunner(null, mcpEmail, "Lucy_MCP", "Netrunner", "Westbrook", null);
         assertTrue(regJson.contains("REGISTERED_AND_AUTHENTICATED"));
         assertTrue(regJson.contains("pgym_"));
         assertTrue(regJson.contains("magicLoginUrl"));
-        assertTrue(regJson.contains("temporaryPassword"));
+        assertFalse(regJson.contains("temporaryPassword"));
 
         // Extract key from JSON & verify it also authenticates directly against REST /api/profile
         int idx = regJson.indexOf("pgym_");

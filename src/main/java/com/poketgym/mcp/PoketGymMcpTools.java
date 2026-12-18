@@ -106,7 +106,7 @@ public class PoketGymMcpTools {
 
             String base = publicBaseUrl.endsWith("/") ? publicBaseUrl.substring(0, publicBaseUrl.length() - 1) : publicBaseUrl;
             String magicLoginUrl = base + "/?magic=" + res.webSessionToken();
-            emailService.sendWelcomeEmailAsync(user, sheet.roleAbility(), magicLoginUrl, res.generatedPassword());
+            emailService.sendWelcomeEmailAsync(user, sheet.roleAbility(), magicLoginUrl, null);
 
             Map<String, Object> out = new LinkedHashMap<>();
             out.put("status", "REGISTERED_AND_AUTHENTICATED");
@@ -118,11 +118,8 @@ public class PoketGymMcpTools {
             out.put("rpgSheet", sheet);
             out.put("mcpApiKey", createdKey.rawApiKey());
             out.put("magicLoginUrl", magicLoginUrl);
-            if (res.generatedPassword() != null) {
-                out.put("temporaryPassword", res.generatedPassword());
-            }
             out.put("sessionBound", true);
-            out.put("gmHint", "Dale la bienvenida en personaje de Night City, entrégale su `magicLoginUrl` para abrir su HUD web ya logueado y su `mcpApiKey`. Luego pídele su peso/altura, objetivo físico y apariencia deseada para su primer avatar.");
+            out.put("gmHint", "Dale la bienvenida en personaje de Night City y entrégale su `magicLoginUrl` para abrir su HUD web en 1 clic sin contraseña (y su `mcpApiKey`). Luego pídele su peso/altura, objetivo físico y apariencia deseada para su primer avatar.");
             return toJson(out);
         } catch (Exception e) {
             throw new ToolCallException("Error en registro: " + e.getMessage());
