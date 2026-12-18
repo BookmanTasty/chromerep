@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /.well-known/mcp.json
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://chromerep.bookmantasty.top/sitemap.xml

@@ -1,0 +1,38 @@
+# Java / Maven / Quarkus
+target/
+*.jar
+*.class
+.mvn/timing.properties
+hs_err_pid*
+
+# Local SQLite database & user media storage
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/npm-debug.log*
+src/main/resources/META-INF/resources/
+
+# Secrets, environment files & infra configs
+.env
+.env.*
+*.pem
+*.key
+*.p12
+cloudflare_dns_smtp_*.txt
+
+# Design exports & OS/IDE artifacts
+stitch-export/
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.log

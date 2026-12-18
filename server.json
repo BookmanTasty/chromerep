@@ -1,0 +1,12 @@
+{
+  "$schema": "https://registry.modelcontextprotocol.io/schema/server.schema.json",
+  "name": "top.bookmantasty.chromerep/mcp",
+  "version": "1.0.0",
+  "description": "Agent-First Cyberpunk RED gym tracker, biomonitor, RPG Game Master & avatar studio MCP server.",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chromerep.bookmantasty.top/mcp"
+    }
+  ]
+}

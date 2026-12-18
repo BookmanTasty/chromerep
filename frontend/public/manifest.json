@@ -1,0 +1,16 @@
+{
+  "name": "ChromeRep // Night City Edgerunner Log",
+  "short_name": "ChromeRep",
+  "description": "Seguimiento de gimnasio Cyberpunk RED local-first. Cada entrenamiento escribe tu historia en Night City.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080c",
+  "theme_color": "#ff2a4b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

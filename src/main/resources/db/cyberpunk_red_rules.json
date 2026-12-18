@@ -1,0 +1,55 @@
+{
+  "system": "Cyberpunk RED (Time of the Red, 2045)",
+  "roles": [
+    { "name": "Solo", "roleAbility": "Combat Awareness", "focus": "Combate táctico, iniciativa, fuerza bruta y supervivencia en la Zona de Combate.", "keyStats": ["REF", "DEX", "BODY", "WILL"] },
+    { "name": "Netrunner", "roleAbility": "Interface", "focus": "Infiltración en arquitecturas NET, hackeo de ICE y control de sistemas.", "keyStats": ["INT", "REF", "TECH", "COOL"] },
+    { "name": "Tech", "roleAbility": "Maker", "focus": "Fabricación, reparación y mejora de armas, equipo y cyberware.", "keyStats": ["TECH", "INT", "DEX", "WILL"] },
+    { "name": "Medtech", "roleAbility": "Medicine", "focus": "Cirugía de campo, Trauma Team, fármacos y biometría avanzada.", "keyStats": ["TECH", "INT", "EMP", "WILL"] },
+    { "name": "Rockerboy", "roleAbility": "Charismatic Impact", "focus": "Influencia de masas, presencia escénica y rebelión contra megacorporaciones.", "keyStats": ["COOL", "EMP", "REF", "LUCK"] },
+    { "name": "Media", "roleAbility": "Credibility", "focus": "Investigación encubierta, exposición de conspiraciones y control narrativo.", "keyStats": ["INT", "COOL", "EMP", "WILL"] },
+    { "name": "Exec", "roleAbility": "Teamwork", "focus": "Recursos corporativos, liderazgo táctico y equipo de apoyo.", "keyStats": ["COOL", "INT", "EMP", "WILL"] },
+    { "name": "Lawman", "roleAbility": "Backup", "focus": "Control de sector, refuerzos tácticos y disciplina implacable.", "keyStats": ["REF", "BODY", "COOL", "WILL"] },
+    { "name": "Fixer", "roleAbility": "Operator", "focus": "Mercado negro, contratos (Gigs), contactos y economía en Night City.", "keyStats": ["COOL", "INT", "EMP", "LUCK"] },
+    { "name": "Nomad", "roleAbility": "Moto", "focus": "Vehículos modificados, rutas de las Badlands y lealtad de clan.", "keyStats": ["REF", "TECH", "BODY", "MOVE"] }
+  ],
+  "stats": {
+    "creationRange": "2 to 8 (standard Edgerunner pool: 62 points)",
+    "definitions": [
+      { "code": "INT", "name": "Intelligence", "gymMapping": "Planificación técnica y aprendizaje de ejercicios" },
+      { "code": "REF", "name": "Reflexes", "gymMapping": "Explosividad, potencia y coordinación" },
+      { "code": "DEX", "name": "Dexterity", "gymMapping": "Agilidad, calistenia, control corporal y movilidad" },
+      { "code": "TECH", "name": "Technique", "gymMapping": "Ejecución limpia, técnica de levantamiento y biometría" },
+      { "code": "COOL", "name": "Cool", "gymMapping": "Street Cred, presencia física y reputación en Night City" },
+      { "code": "WILL", "name": "Willpower", "gymMapping": "Constancia semanal, rachas de entrenamiento y disciplina" },
+      { "code": "LUCK", "name": "Luck", "gymMapping": "Reserva para momentos críticos y récords personales (PRs)" },
+      { "code": "MOVE", "name": "Movement", "gymMapping": "Cardio, resistencia, pierna y velocidad" },
+      { "code": "BODY", "name": "Body", "gymMapping": "Fuerza bruta, masa muscular y volumen total levantado (kg)" },
+      { "code": "EMP", "name": "Empathy", "gymMapping": "Equilibrio mental y margen contra la ciberpsicosis" }
+    ],
+    "formulas": {
+      "HP": "10 + (5 * ceil((BODY + WILL) / 2))",
+      "SeriouslyWounded": "ceil(HP / 2) — applies -2 penalty to REF, DEX, MOVE",
+      "DeathSave": "Equal to BODY (roll 1d10 <= BODY)",
+      "MaxHumanity": "EMP * 10",
+      "EffectiveEMP": "floor(CurrentHumanity / 10)"
+    }
+  },
+  "cyberwareCategories": [
+    { "category": "Fashionware", "description": "Modificaciones estéticas y LEDs (HL habitual: 0)", "examples": ["Biomonitor", "Light Tattoo", "Chemskin", "Techhair"] },
+    { "category": "Neuralware", "description": "Implantes del sistema nervioso central (requiere Neural Link)", "examples": ["Neural Link", "Interface Plugs", "Kerenzikov", "Sandevistan", "Chipware Socket"] },
+    { "category": "Cyberoptics", "description": "Ojos cibernéticos y módulos visuales (requiere Cybereye)", "examples": ["Kiroshi Cybereye", "Low Light / Infrared / UV", "Targeting Scope", "Anti-Dazzle"] },
+    { "category": "Cyberaudio", "description": "Implantes auditivos y comunicaciones", "examples": ["Cyberaudio Suite", "Amplified Hearing", "Internal Agent", "Radio Communicator"] },
+    { "category": "Internal Body", "description": "Órganos y mejoras internas de rendimiento", "examples": ["Nasal Filters", "Toxin Binder", "Independent Air Supply", "Grafted Muscle & Bone Lace"] },
+    { "category": "External Body", "description": "Blindaje y refuerzos dérmicos visibles", "examples": ["Subdermal Armor", "Skin Weave", "Hidden Holster"] },
+    { "category": "Cyberlimbs", "description": "Extremidades cibernéticas y herramientas integradas", "examples": ["Cyberarm", "Gorilla Arms / Big Knucks", "Cyberleg", "Reinforced Tendons"] },
+    { "category": "Borgware", "description": "Conversión pesada y alto coste de Humanidad", "examples": ["Pain Editor", "Linear Frame Sigma", "Artificial Shoulder Mount"] }
+  ],
+  "districts": [
+    { "name": "Watson", "vibe": "Megabloques densos, mercados nocturnos de Kabuki, gimnasios clandestinos bajo lluvia ácida." },
+    { "name": "Westbrook", "vibe": "Neón brillante de Japantown, clubes exclusivos y cibernética de lujo." },
+    { "name": "Heywood", "vibe": "Barrios vibrantes, cultura callejera, lealtad y orgullo de cuadrilla." },
+    { "name": "Santo Domingo", "vibe": "Zona industrial, hierro pesado, plantas energéticas y entrenamiento crudo." },
+    { "name": "Pacifica", "vibe": "Zona de Combate sin ley, ruinas frente al mar, supervivencia extrema." },
+    { "name": "City Center", "vibe": "Torres corporativas en reconstrucción tras el Time of the Red, alta seguridad." }
+  ]
+}

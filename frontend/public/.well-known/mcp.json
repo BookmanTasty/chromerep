@@ -1,0 +1,33 @@
+{
+  "name": "chromerep",
+  "title": "ChromeRep — Night City Biomonitor",
+  "version": "1.0.0",
+  "description": "Agent-First Cyberpunk RED gym workout tracker, biomonitor, RPG Game Master, and avatar prompt studio over Streamable HTTP MCP.",
+  "homepage": "https://chromerep.bookmantasty.top/",
+  "documentation": "https://chromerep.bookmantasty.top/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://chromerep.bookmantasty.top/mcp",
+    "sseFallbackUrl": "https://chromerep.bookmantasty.top/mcp/sse"
+  },
+  "authentication": {
+    "type": "self-registration-or-api-key",
+    "publicOnboardingTools": [
+      "welcome_to_night_city",
+      "get_cyberpunk_rules",
+      "register_edgerunner",
+      "request_login_code",
+      "verify_login_code",
+      "login_edgerunner"
+    ],
+    "apiKeyPrefix": "pgym_"
+  },
+  "categories": [
+    "fitness",
+    "gym-tracker",
+    "health",
+    "rpg",
+    "cyberpunk-red",
+    "personal-assistant"
+  ]
+}

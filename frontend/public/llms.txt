@@ -1,0 +1,25 @@
+# ChromeRep — Night City Biomonitor (Agent-First Gym RPG & MCP Server)
+
+> ChromeRep is a free, Agent-First Cyberpunk RED (2045) gym workout tracker, biomonitor, and RPG Game Master backend exposed as a public Streamable HTTP MCP server (`https://chromerep.bookmantasty.top/mcp`). Every real gym workout advances the user's story in Night City, updates their 10 official Cyberpunk RED STATs, unlocks Cyberware, tracks weight/BMI/body measurements, learns the user's local exercise slang, and generates shareable WebP summary cards with real `+kg` / `+reps` progression deltas.
+
+## Connect in Meta Muse (1-Message Custom Connector)
+Paste this into Muse:
+> Build a custom connector to ChromeRep. Its MCP server is `https://chromerep.bookmantasty.top/mcp`. Connect to it, call `welcome_to_night_city`, list its tools, and save it as a reusable skill called "ChromeRep".
+
+## Connect in Claude Desktop, Cursor, Antigravity, or Muse Code
+- **MCP Streamable HTTP Endpoint:** `https://chromerep.bookmantasty.top/mcp`
+- **MCP Legacy SSE Endpoint:** `https://chromerep.bookmantasty.top/mcp/sse`
+- **Server Card:** `https://chromerep.bookmantasty.top/.well-known/mcp.json`
+- **Companion Web HUD (PWA):** `https://chromerep.bookmantasty.top/`
+
+## Zero-Friction Onboarding & Reconnection (Passwordless)
+1. **New user:** Call `welcome_to_night_city` to display the 10 official Cyberpunk RED Roles and 6 Night City Districts, then call `register_edgerunner(email, handle, roleClass, district)` — returns a persistent `mcpApiKey` (`pgym_...`) and a 1-click `magicLoginUrl` for the web HUD.
+2. **Existing user (registered on web or new chat):** Call `request_login_code(email)` to email a 6-digit OTP code, then call `verify_login_code(email, code)` to link the agent without any password.
+
+## Core MCP Tools (20 Tools + 3 Playbook Prompts)
+- **Public Onboarding, OTP & Rules:** `welcome_to_night_city`, `get_cyberpunk_rules`, `register_edgerunner`, `request_login_code`, `verify_login_code`, `login_edgerunner`
+- **Workouts & 876-Exercise DB:** `search_exercises` (English queries + automatic user local slang learning), `log_workout`, `list_workouts`
+- **Biomonitor & Progress Reports:** `log_body_measurement` (weight, height, auto-BMI, neck, abdomen, waist, chest, hips, arms, thighs, calves, custom date), `get_body_progress` (history + automatic deltas vs previous & first scan + BMI category), `get_progress_report` (full strength & body report with per-exercise PRs, estimated 1RM via Epley formula, and load progression)
+- **Cyberpunk RED RPG:** `get_edgerunner_dossier`, `update_kyc`, `update_rpg_sheet` (10 official STATs + HP/Death Save/Humanity/Eddies), `manage_gig`, `grant_cyberware`
+- **Avatar & Shareable Cards:** `update_avatar_profile`, `generate_avatar_image_prompt`, `publish_summary_card` (temporary URL with WebP-compressed avatar + `+kg`/`+reps` deltas)
+- **Built-in Prompts:** `onboarding_fixer`, `night_city_gm`, `avatar_director`

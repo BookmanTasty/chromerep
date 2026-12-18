@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <!-- Geometric Megacorp Emblem: Angular Hex Barbell + CR Monogram -->
+  <g transform="translate(320, 82)">
+    <!-- Outer chamfered barbell plates / brackets -->
+    <polygon points="-74,-22 -58,-38 -42,-38 -42,-24 -52,-14 -52,14 -42,24 -42,38 -58,38 -74,22" fill="#ffffff"/>
+    <polygon points="74,-22 58,-38 42,-38 42,-24 52,-14 52,14 42,24 42,38 58,38 74,22" fill="#ffffff"/>
+    <!-- Inner hex core -->
+    <polygon points="-28,-30 28,-30 40,-12 40,12 28,30 -28,30 -40,12 -40,-12" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="miter"/>
+    <!-- Center bar / pulse notch -->
+    <polygon points="-38,-4 -12,-4 -4,-16 8,16 16,-4 38,-4 38,4 18,4 8,28 -4,-4 -10,4 -38,4" fill="#ffffff"/>
+    <!-- Single Cyberpunk RED tactical slash -->
+    <polygon points="18,-38 30,-38 14,-22 2,-22" fill="#ff2a4b"/>
+  </g>
+  <!-- Industrial Wordmark -->
+  <text x="320" y="168" text-anchor="middle" fill="#ffffff" font-family="'Rajdhani','Orbitron','Arial Black',sans-serif" font-size="42" font-weight="900" letter-spacing="10">CHROMEREP</text>
+  <text x="320" y="196" text-anchor="middle" fill="#9a9aae" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="600" letter-spacing="8">BIOMONITOR SYSTEMS</text>
+</svg>

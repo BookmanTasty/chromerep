@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #08080c;
+  color: #f5f5fa;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 42, 75, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(0, 240, 255, 0.08), transparent 34%);
+  min-height: 100vh;
+}
+
+.tactical-clip {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cp-panel {
+  background-color: #111119;
+  border: 1px solid #54000F;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.cp-panel-cyan {
+  background-color: #111119;
+  border: 1px solid #004F54;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.cp-btn-red {
+  background-color: #ff2a4b;
+  color: #08080c;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: filter 120ms ease, transform 100ms ease;
+}
+
+.cp-btn-red:hover {
+  filter: brightness(1.1);
+}
+
+.cp-btn-red:active {
+  transform: translateY(1px);
+}
+
+.cp-btn-cyan {
+  background-color: #002B2E;
+  border: 1px solid #00f0ff;
+  color: #00f0ff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background-color 120ms ease;
+}
+
+.cp-btn-cyan:hover {
+  background-color: rgba(0, 240, 255, 0.18);
+}
+
+.cp-input {
+  background-color: #181824;
+  border: 1px solid #2a1b24;
+  border-radius: 4px;
+  color: #f5f5fa;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.cp-input:focus {
+  border-color: #00f0ff;
+  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.14);
+}
