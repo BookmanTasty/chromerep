@@ -169,6 +169,8 @@ public class AvatarService {
         String style = notBlank(styleOverride) ? styleOverride.trim() : profile.visualStyle();
         if (notBlank(style)) parts.add("art style: " + style);
 
+        parts.add("Optional likeness guidance (ONLY if the user explicitly authorized using a reference photo uploaded now or from their chat history): blend and preserve the user's real facial likeness, expression, and natural features seamlessly into this Cyberpunk RED 2045 Edgerunner character");
+
         return String.join(". ", parts) + ".";
     }
 

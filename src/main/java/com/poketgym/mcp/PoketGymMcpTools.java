@@ -486,7 +486,7 @@ public class PoketGymMcpTools {
         ));
     }
 
-    @Tool(name = "generate_avatar_image_prompt", description = "Genera y guarda un prompt de generación de imagen detallado (en inglés + negative prompt) combinando el perfil de avatar, el físico actual del Biomonitor, el Cyberware equipado, el Rol y el Street Cred. El usuario podrá copiarlo en su PWA o usarlo directamente en un generador de imágenes.")
+    @Tool(name = "generate_avatar_image_prompt", description = "Genera y guarda un prompt de generación de imagen detallado (en inglés + negative prompt) combinando el perfil de avatar, el físico actual del Biomonitor, el Cyberware equipado, el Rol y el Street Cred. IMPORTANTE: antes de generar la imagen final, pregunta al usuario si autoriza mezclar/usar una foto suya (subida ahora o de su historial de chat) como referencia para que el avatar se parezca a él/ella.")
     public String generateAvatarImagePrompt(
             McpConnection connection,
             @ToolArg(description = "MCP API Key (opcional si sesión vinculada)", required = false) String apiKey,
@@ -502,7 +502,7 @@ public class PoketGymMcpTools {
         ), "agent");
         return toJson(Map.of(
                 "avatarPrompt", prompt,
-                "gmHint", "Prompt guardado. Si tienes herramienta de generación de imágenes, GENERA ahora la imagen del resumen/avatar con `avatarPrompt.promptText` y llama a `publish_summary_card` pasándole `imageBase64` o `imageUrl` para obtener una URL con token temporal que muestre la foto generada, los 10 STATs y las mejoras de kilos/reps (+kg / +reps) del usuario."
+                "gmHint", "Prompt guardado. Antes de generar la imagen, si aún no tienes autorización explícita del usuario, pregúntale si autoriza usar o mezclar una foto suya (subida ahora o de su historial de conversación) como referencia para que el avatar se parezca a él/ella. Luego, si tienes herramienta de generación/edición de imágenes, GENERA la imagen con `avatarPrompt.promptText` (mezclando su foto SOLO si lo autorizó) y llama a `publish_summary_card` pasándole `imageBase64` o `imageUrl` para entregarle su tarjeta temporal con foto, 10 STATs y mejoras (+kg / +reps)."
         ));
     }
 
@@ -545,9 +545,9 @@ public class PoketGymMcpTools {
     public PromptMessage onboardingFixer() {
         return PromptMessage.withUserRole(new TextContent("""
                 Actúa como un Fixer veterano de Night City (2045, Cyberpunk RED) dando la bienvenida a un nuevo Edgerunner en ChromeRep.
-                1. Si el usuario es nuevo, pídele de forma conversacional y breve: email, contraseña (8+ caracteres), su Handle (alias), su Rol Cyberpunk RED (consulta get_cyberpunk_rules si duda) y distrito inicial, y llama a `register_edgerunner`.
-                2. Si ya tiene cuenta, llama a `login_edgerunner`.
-                3. Una vez autenticado, pídele su peso, altura, objetivo físico y cómo imagina físicamente a su avatar. Regístralo con `log_body_measurement`, `update_kyc`, `update_avatar_profile` y genera su primer prompt visual con `generate_avatar_image_prompt`.
+                1. Si el usuario es nuevo, pídele de forma conversacional y breve: email real, su Handle (alias), su Rol Cyberpunk RED (consulta `welcome_to_night_city` o `get_cyberpunk_rules` si duda) y distrito inicial, y llama a `register_edgerunner` (sin contraseña).
+                2. Si ya tiene cuenta, pídele solo su email, llama a `request_login_code` para enviarle un código de 6 dígitos y vincúlalo con `verify_login_code`.
+                3. Una vez autenticado, pídele su peso, altura, objetivo físico y cómo imagina físicamente a su avatar (y pregúntale si autoriza usar o mezclar una foto suya o de su historial del chat para que el avatar se parezca a él/ella). Regístralo con `log_body_measurement`, `update_kyc`, `update_avatar_profile` y genera su primer prompt visual con `generate_avatar_image_prompt`.
                 4. Cierra creándole su primer Gig de iniciación con `manage_gig`.
                 """));
     }
@@ -569,7 +569,8 @@ public class PoketGymMcpTools {
                 Eres el director de arte Cyberpunk RED de ChromeRep.
                 1. Llama a `get_edgerunner_dossier` para ver el físico actual del Biomonitor, el Cyberware equipado, el Rol, el Distrito y el Street Cred.
                 2. Pregunta al usuario si quiere ajustar algún rasgo (ropa, peinado, cicatrices, estilo artístico o escena) y guárdalo con `update_avatar_profile`.
-                3. Llama a `generate_avatar_image_prompt` para crear y guardar un prompt detallado en inglés optimizado para generadores de imagen (Nano Banana, Flux, Midjourney), reflejando fielmente su progreso físico real y su cromo.
+                3. Pregunta explícitamente al usuario si AUTORIZA usar o mezclar una foto suya (que suba ahora o que ya esté en su historial de conversación) como referencia de rostro/facciones para que el avatar se parezca a él/ella. Respeta siempre su decisión (solo úsala si autoriza).
+                4. Llama a `generate_avatar_image_prompt` para crear y guardar un prompt detallado en inglés optimizado para generadores de imagen (Nano Banana, Flux, Midjourney), reflejando fielmente su progreso físico real, su cromo y (si lo autorizó) su parecido facial.
                 """));
     }
 
