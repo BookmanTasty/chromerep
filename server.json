@@ -1,8 +1,14 @@
 {
-  "$schema": "https://registry.modelcontextprotocol.io/schema/server.schema.json",
-  "name": "top.bookmantasty.chromerep/mcp",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BookmanTasty/chromerep",
+  "title": "ChromeRep — Night City Biomonitor",
+  "description": "Agent-First Cyberpunk RED gym tracker, biomonitor, progress reports & RPG Game Master MCP server.",
   "version": "1.0.0",
-  "description": "Agent-First Cyberpunk RED gym tracker, biomonitor, RPG Game Master & avatar studio MCP server.",
+  "websiteUrl": "https://chromerep.bookmantasty.top",
+  "repository": {
+    "url": "https://github.com/BookmanTasty/chromerep",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
