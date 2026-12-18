@@ -62,7 +62,7 @@ public class PoketGymMcpTools {
     // PUBLIC ONBOARDING & RULES TOOLS (No API Key required)
     // =========================================================================
 
-    @Tool(name = "welcome_to_night_city", description = "Bienvenida oficial a ChromeRep (Night City, 2045). Devuelve los 10 Roles oficiales de Cyberpunk RED con sus Role Abilities, los 6 Distritos de Night City y cómo registrar al usuario en 1 paso con `register_edgerunner` sin necesidad de contraseña.")
+    @Tool(name = "welcome_to_night_city", description = "Bienvenida oficial a ChromeRep (Night City, 2045). Devuelve los 10 Roles oficiales de Cyberpunk RED con sus Role Abilities, los 6 Distritos de Night City, ejemplos reales de comandos para el usuario y cómo registrarse o reconectarse sin contraseña.")
     public String welcomeToNightCity() {
         return toJson(Map.of(
                 "brand", "CHROMEREP // NIGHT CITY BIOMONITOR (2045)",
@@ -70,7 +70,14 @@ public class PoketGymMcpTools {
                 "welcomePitch", "Bienvenido a Night City, choom. En ChromeRep cada entrenamiento real escribe un capítulo de tu historia, sube tus 10 STATs de Cyberpunk RED, desbloquea Cyberware y evoluciona tu avatar.",
                 "roles", rulesService.getRulesSection("roles"),
                 "districts", rulesService.getRulesSection("districts"),
-                "nextStep", "Elige tu Rol, tu Distrito inicial, un Handle (alias) y tu email. Luego llama a `register_edgerunner` (la contraseña es opcional: si no das una, te generamos acceso automático con Magic Link para la web)."
+                "chatExamples", List.of(
+                        "Registrar entreno: 'Hoy hice press banca 4x10 80kg, jalón al pecho 4x12 55kg y curl 3x12 30kg en Watson.'",
+                        "Importar días anteriores: 'Sube mis entrenos y pesos de esta semana a ChromeRep, del más antiguo al más reciente.'",
+                        "Biomonitor (peso y medidas): 'Hoy pesé 79.5 kg, abdomen 88 cm, pecho 103 cm y brazo 36.5 cm. Regístralo y dime mis deltas.'",
+                        "Reporte de progreso y PRs: 'Dame mi reporte completo de ChromeRep con mis PRs, 1RM estimado y evolución corporal.'",
+                        "Avatar + tarjeta compartible: 'Actualiza mi avatar Cyberpunk (te autorizo a usar mi foto de referencia), genera la imagen y publícamela en una tarjeta compartible.'"
+                ),
+                "nextStep", "Si eres nuevo: elige tu Rol, Distrito, Handle (alias) y email real para registrarte sin contraseña con `register_edgerunner`. Si ya tienes cuenta: dime tu email para enviarte un código de 6 dígitos con `request_login_code` y vincularla con `verify_login_code`."
         ));
     }
 

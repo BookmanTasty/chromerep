@@ -9,6 +9,7 @@ interface Props {
 
 export function LandingPage({ onOpenApp }: Props) {
   const [copied, setCopied] = useState(false);
+  const [copiedExample, setCopiedExample] = useState<string | null>(null);
 
   const origin =
     typeof window !== "undefined" ? window.location.origin : "https://chromerep.bookmantasty.top";
@@ -19,6 +20,12 @@ export function LandingPage({ onOpenApp }: Props) {
     navigator.clipboard?.writeText(musePrompt);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
+  }
+
+  function copyExample(id: string, text: string) {
+    navigator.clipboard?.writeText(text);
+    setCopiedExample(id);
+    setTimeout(() => setCopiedExample(null), 1800);
   }
 
   return (
@@ -41,6 +48,7 @@ export function LandingPage({ onOpenApp }: Props) {
 
           <nav className="hidden md:flex items-center gap-6 font-mono text-label-sm text-on-surface-variant">
             <a href="#como-funciona" className="hover:text-on-surface transition">Cómo funciona</a>
+            <a href="#ejemplos" className="hover:text-on-surface transition">Ejemplos</a>
             <a href="#comparativa" className="hover:text-on-surface transition">Comparativa</a>
             <a href="#faq" className="hover:text-on-surface transition">FAQ</a>
             <a href="/llms.txt" className="text-secondary hover:underline">/llms.txt</a>
@@ -230,18 +238,99 @@ export function LandingPage({ onOpenApp }: Props) {
               [
                 "02",
                 "Entrena hablando en tu propio argot",
-                "Cuéntale a tu agente lo que has hecho hoy (ej. «4x10 press banca con 85 kg»). El agente consulta los 876 ejercicios, vincula tu argot personal en SQLite, suma XP/Eddies y narra tu nuevo capítulo en Night City.",
+                "Cuéntale a tu agente lo que has hecho hoy (ej. «4x10 press banca con 85 kg»). El agente consulta los 876 ejercicios, aprende tu argot personal, suma XP/Eddies y narra tu nuevo capítulo en Night City.",
               ],
               [
                 "03",
                 "Comparte tu tarjeta +kg / +reps con avatar WebP",
-                "Al terminar, tu agente genera el prompt de tu avatar según tu físico y Cyberware, comprime la imagen en WebP y publica un enlace temporal con tus mejoras exactas de peso y repeticiones.",
+                "Al terminar, tu agente genera el prompt de tu avatar según tu físico y Cyberware (y si lo autorizas, usando una foto tuya como referencia) y publica un enlace temporal con tus mejoras exactas.",
               ],
             ].map(([step, title, desc]) => (
               <article key={step} className="tactical-clip bg-surface-container border border-outline p-5 space-y-2">
                 <span className="font-mono text-xs text-primary font-bold">PASO {step}</span>
                 <h3 className="font-headline text-xl font-bold text-on-surface">{title}</h3>
                 <p className="text-body-md text-on-surface-variant leading-relaxed">{desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Concrete Copyable Chat Examples */}
+        <section id="ejemplos" className="space-y-6">
+          <div>
+            <p className="font-mono text-label-sm text-secondary uppercase">COMANDOS DE VOZ Y CHAT // EJEMPLOS REALES</p>
+            <h2 className="font-headline text-3xl font-bold text-on-surface mt-1">
+              Qué puedes pedirle a tu agente IA
+            </h2>
+            <p className="text-body-md text-on-surface-variant mt-2 max-w-2xl">
+              Una vez conectado ChromeRep en Meta Muse, Claude o Cursor, háblale como a tu entrenador personal. Copia cualquiera de estos ejemplos para probar:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                id: "workout",
+                tag: "ENTRENAMIENTO + HISTORIA",
+                title: "Registrar series con tu argot",
+                prompt:
+                  "Hoy hice press banca 4x10 con 80kg, jalón al pecho 4x12 55kg y curl con barra 3x12 30kg en Watson. Regístralo en ChromeRep y avanza mi historia.",
+              },
+              {
+                id: "history",
+                tag: "MIGRAR HISTORIAL",
+                title: "Subir entrenos de días anteriores",
+                prompt:
+                  "Sube a ChromeRep los entrenamientos y pesos que ya teníamos anotados de esta semana, del más antiguo al más reciente con sus fechas.",
+              },
+              {
+                id: "biomonitor",
+                tag: "BIOMONITOR + DELTAS",
+                title: "Guardar peso y medidas corporales",
+                prompt:
+                  "Hoy pesé 79.5 kg, mido 178 cm, abdomen 88 cm, pecho 103 cm y brazo 36.5 cm. Regístralo en mi Biomonitor y dime cuánto he cambiado.",
+              },
+              {
+                id: "report",
+                tag: "REPORTES + PRs / 1RM",
+                title: "Ver récords y progreso real",
+                prompt:
+                  "Dame mi reporte completo de ChromeRep: evolución de peso y medidas, volumen total y mis mejores PRs con 1RM estimado.",
+              },
+              {
+                id: "avatar",
+                tag: "AVATAR + TARJETA COMPARTIBLE",
+                title: "Crear avatar parecido a ti y compartir",
+                prompt:
+                  "Actualiza mi avatar Cyberpunk RED con mi físico y Cyberware (te autorizo a usar mi foto de referencia), genera la imagen y publícamela en una tarjeta compartible.",
+              },
+              {
+                id: "otp",
+                tag: "RECONEXIÓN SIN CONTRASEÑA",
+                title: "Vincular tu cuenta en otro chat",
+                prompt:
+                  "Ya tengo cuenta en ChromeRep con mi correo. Envíame el código de 6 dígitos para vincular este chat sin contraseña.",
+              },
+            ].map((ex) => (
+              <article
+                key={ex.id}
+                className="tactical-clip bg-surface-container border border-outline p-5 flex flex-col justify-between gap-4 hover:border-secondary/60 transition"
+              >
+                <div className="space-y-2">
+                  <span className="font-mono text-[10px] text-primary uppercase tracking-wider">{ex.tag}</span>
+                  <h3 className="font-headline text-lg font-bold text-on-surface">{ex.title}</h3>
+                  <p className="font-mono text-xs text-secondary/90 bg-surface-container-high border border-outline/80 rounded-xs p-3 leading-relaxed">
+                    “{ex.prompt}”
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyExample(ex.id, ex.prompt)}
+                  className="self-start px-3 py-1.5 rounded-xs bg-surface-container-high border border-outline hover:border-secondary text-on-surface-variant hover:text-secondary font-mono text-[11px] uppercase flex items-center gap-1.5 transition"
+                >
+                  {copiedExample === ex.id ? <Check className="w-3.5 h-3.5 text-secondary" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copiedExample === ex.id ? "Copiado" : "Copiar ejemplo"}
+                </button>
               </article>
             ))}
           </div>
