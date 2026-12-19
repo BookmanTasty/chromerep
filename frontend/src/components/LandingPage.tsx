@@ -422,6 +422,22 @@ export function LandingPage({ onOpenApp }: Props) {
             <span>CHROMEREP // NIGHT CITY BIOMONITOR (2045)</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://github.com/BookmanTasty/chromerep"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-secondary flex items-center gap-1"
+            >
+              ⭐ GitHub <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href="https://github.com/sponsors/BookmanTasty"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-primary flex items-center gap-1"
+            >
+              ♡ Sponsor <ExternalLink className="w-3 h-3" />
+            </a>
             <a href="/llms.txt" className="hover:text-secondary flex items-center gap-1">
               /llms.txt <ExternalLink className="w-3 h-3" />
             </a>

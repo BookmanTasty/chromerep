@@ -108,7 +108,11 @@ export default function HomePage() {
       window.addEventListener("online", onOnline);
       window.addEventListener("offline", onOffline);
 
-      loadAllData();
+      if (getStoredToken()) {
+        loadAllData();
+      } else {
+        setPendingSyncCount(getOfflineQueue().length);
+      }
       return () => {
         window.removeEventListener("online", onOnline);
         window.removeEventListener("offline", onOffline);
@@ -254,7 +258,11 @@ export default function HomePage() {
         onAuthenticated={(u) => {
           setUser(u);
           setShowAuth(false);
-          loadAllData();
+          if (getStoredToken()) {
+        loadAllData();
+      } else {
+        setPendingSyncCount(getOfflineQueue().length);
+      }
         }}
       />
     );
