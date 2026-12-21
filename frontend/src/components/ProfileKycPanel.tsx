@@ -229,9 +229,9 @@ export function ProfileKycPanel({ user, kyc, onUserUpdated, onKycUpdated, onAiUp
                 MCP AGENT ACCESS // CLAVES PARA CONECTAR AGENTES
               </h2>
               <p className="text-xs text-cp-muted">
-                Endpoint SSE:{" "}
+                Endpoint MCP (Streamable HTTP):{" "}
                 <code className="text-cp-cyan">
-                  {typeof window !== "undefined" ? `${window.location.origin}/mcp/sse` : "/mcp/sse"}
+                  {typeof window !== "undefined" ? `${window.location.origin}/mcp` : "https://chromerep.bookmantasty.top/mcp"}
                 </code>
               </p>
             </div>
@@ -255,21 +255,69 @@ export function ProfileKycPanel({ user, kyc, onUserUpdated, onKycUpdated, onAiUp
           </button>
         </form>
 
-        {justCreatedKey && (
-          <div className="p-3 bg-cp-yellow/10 border border-cp-yellow/50 space-y-2 font-mono text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-cp-yellow font-bold">CLAVE GENERADA (GUÁRDALA AHORA):</span>
-              <button
-                type="button"
-                onClick={() => navigator.clipboard?.writeText(justCreatedKey)}
-                className="px-2 py-1 border border-cp-yellow text-cp-yellow flex items-center gap-1"
-              >
-                <Copy className="w-3 h-3" /> Copiar Key
-              </button>
+        {justCreatedKey && (() => {
+          const baseOrigin =
+            typeof window !== "undefined" ? window.location.origin : "https://chromerep.bookmantasty.top";
+          const authUrl = `${baseOrigin}/mcp?apiKey=${justCreatedKey}`;
+          const musePermanentPrompt = `Actualiza mi conector y skill "ChromeRep" para usar la URL autenticada ${authUrl} (o el header Authorization: Bearer ${justCreatedKey}). Guárdalo de forma permanente para entrar siempre autenticado sin pedir código OTP.`;
+          const mcpJsonWithAuth = JSON.stringify(
+            {
+              mcpServers: {
+                chromerep: {
+                  url: `${baseOrigin}/mcp`,
+                  headers: {
+                    Authorization: `Bearer ${justCreatedKey}`,
+                  },
+                },
+              },
+            },
+            null,
+            2
+          );
+          return (
+            <div className="p-3 bg-cp-yellow/10 border border-cp-yellow/50 space-y-3 font-mono text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-cp-yellow font-bold">CLAVE PERMANENTE GENERADA (SIN OTP DIARIO):</span>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(musePermanentPrompt);
+                      setMessage("Prompt permanente para Meta Muse copiado. Pégalo en Muse para no volver a pedir OTP.");
+                    }}
+                    className="px-2 py-1 bg-cp-cyan/20 border border-cp-cyan text-cp-cyan flex items-center gap-1"
+                  >
+                    <Copy className="w-3 h-3" /> Copiar para Meta Muse
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(mcpJsonWithAuth);
+                      setMessage("mcp.json con Authorization: Bearer copiado (Claude / Cursor / Antigravity).");
+                    }}
+                    className="px-2 py-1 border border-white/30 text-white flex items-center gap-1"
+                  >
+                    <Copy className="w-3 h-3" /> Copiar mcp.json
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(justCreatedKey);
+                      setMessage("API Key copiada.");
+                    }}
+                    className="px-2 py-1 border border-cp-yellow text-cp-yellow flex items-center gap-1"
+                  >
+                    <Copy className="w-3 h-3" /> Copiar Key
+                  </button>
+                </div>
+              </div>
+              <p className="text-white break-all select-all">{justCreatedKey}</p>
+              <p className="text-[11px] text-cp-muted">
+                Usa el botón <strong className="text-cp-cyan">Copiar para Meta Muse</strong> o <strong className="text-white">Copiar mcp.json</strong> para que tu agente entre siempre autenticado en cada chat nuevo sin pedir código OTP.
+              </p>
             </div>
-            <p className="text-white break-all select-all">{justCreatedKey}</p>
-          </div>
-        )}
+          );
+        })()}
 
         {mcpKeys.length > 0 && (
           <div className="space-y-2">

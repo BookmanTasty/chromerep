@@ -1,10 +1,13 @@
 package com.poketgym.mcp;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.poketgym.config.McpHttpAuthFilter;
 import com.poketgym.model.BodyMeasurement;
 import com.poketgym.model.User;
 import com.poketgym.service.*;
 import io.quarkiverse.mcp.server.*;
+import io.quarkus.vertx.http.runtime.CurrentVertxRequest;
+import io.vertx.ext.web.RoutingContext;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
@@ -54,6 +57,9 @@ public class PoketGymMcpTools {
 
     @Inject
     ProgressReportService progressReportService;
+
+    @Inject
+    CurrentVertxRequest currentVertxRequest;
 
     @Inject
     ObjectMapper objectMapper;
@@ -124,9 +130,11 @@ public class PoketGymMcpTools {
             out.put("user", user.toView());
             out.put("rpgSheet", sheet);
             out.put("mcpApiKey", createdKey.rawApiKey());
+            out.put("authenticatedMcpUrl", base + "/mcp?apiKey=" + createdKey.rawApiKey());
+            out.put("authHeader", "Authorization: Bearer " + createdKey.rawApiKey());
             out.put("magicLoginUrl", magicLoginUrl);
             out.put("sessionBound", true);
-            out.put("gmHint", "Dale la bienvenida en personaje de Night City y entrégale su `magicLoginUrl` para abrir su HUD web en 1 clic sin contraseña (y su `mcpApiKey`). Luego pídele su peso/altura, objetivo físico y apariencia deseada para su primer avatar.");
+            out.put("gmHint", "Dale la bienvenida en personaje de Night City y entrégale su `magicLoginUrl` para abrir su HUD web en 1 clic sin contraseña. IMPORTANTE PARA NO PEDIR OTP CADA DÍA: guarda `mcpApiKey` en tu skill/conector persistente de ChromeRep (usando `authHeader` o `authenticatedMcpUrl`). Luego pídele su peso/altura, objetivo físico y apariencia deseada para su primer avatar.");
             return toJson(out);
         } catch (Exception e) {
             throw new ToolCallException("Error en registro: " + e.getMessage());
@@ -198,9 +206,11 @@ public class PoketGymMcpTools {
                     "status", "AUTHENTICATED",
                     "user", user.toView(),
                     "mcpApiKey", createdKey.rawApiKey(),
+                    "authenticatedMcpUrl", base + "/mcp?apiKey=" + createdKey.rawApiKey(),
+                    "authHeader", "Authorization: Bearer " + createdKey.rawApiKey(),
                     "magicLoginUrl", magicLoginUrl,
                     "sessionBound", true,
-                    "gmHint", "Cuenta vinculada por código de 6 dígitos sin contraseña. Guarda `mcpApiKey` para futuras sesiones y llama a `get_edgerunner_dossier` para continuar la historia en Night City."
+                    "gmHint", "Cuenta vinculada por código de 6 dígitos sin contraseña. IMPORTANTE PARA NO VOLVER A PEDIR OTP: guarda `mcpApiKey` en tu skill/conector de ChromeRep (header `Authorization: Bearer <mcpApiKey>` o URL `authenticatedMcpUrl`) para que futuros chats entren autenticados automáticamente. Ahora llama a `get_edgerunner_dossier`."
             ));
         } catch (Exception e) {
             throw new ToolCallException("Error verificando código: " + e.getMessage());
@@ -587,9 +597,35 @@ public class PoketGymMcpTools {
 
     private User requireUser(McpConnection connection, String apiKey) {
         String connId = connection == null ? null : connection.id();
-        return mcpKeyService.resolveForConnection(connId, apiKey)
+        String effectiveKey = (apiKey != null && !apiKey.isBlank()) ? apiKey.trim() : extractApiKeyFromHttp();
+        return mcpKeyService.resolveForConnection(connId, effectiveKey)
+                .map(user -> {
+                    if (connId != null && effectiveKey != null && !effectiveKey.isBlank()) {
+                        mcpKeyService.bindConnection(connId, user.id());
+                    }
+                    return user;
+                })
                 .orElseThrow(() -> new ToolCallException(
-                        "NET ACCESS DENIED: No estás autenticado en esta sesión MCP. Usa primero `register_edgerunner` (si eres nuevo) o `login_edgerunner`, o pasa tu `apiKey` (pgym_...)."));
+                        "NET ACCESS DENIED: No estás autenticado en esta sesión MCP. Usa `request_login_code` + `verify_login_code` (o `register_edgerunner` si eres nuevo), o configura el header `Authorization: Bearer pgym_...` / URL `/mcp?apiKey=pgym_...` en tu conector para entrar siempre autenticado."));
+    }
+
+    private String extractApiKeyFromHttp() {
+        try {
+            if (currentVertxRequest == null) {
+                return null;
+            }
+            RoutingContext rc = currentVertxRequest.getCurrent();
+            if (rc == null) {
+                return null;
+            }
+            Object attr = rc.get(McpHttpAuthFilter.MCP_API_KEY_ATTR);
+            if (attr instanceof String s && !s.isBlank()) {
+                return s;
+            }
+            return McpHttpAuthFilter.extractApiKey(rc.request());
+        } catch (RuntimeException ignored) {
+            return null;
+        }
     }
 
     private String buildDossierHint(long activeGigs, int recentWorkouts, int recentMeasurements) {

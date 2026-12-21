@@ -319,5 +319,47 @@ class PoketGymApiTest {
         assertTrue(verifiedJson.contains("\"status\" : \"AUTHENTICATED\""));
         assertTrue(verifiedJson.contains("pgym_"));
         assertTrue(verifiedJson.contains("?magic="));
+        assertTrue(verifiedJson.contains("authenticatedMcpUrl"));
+
+        // 7. Persistent HTTP Bearer Auth on /mcp (no OTP or apiKey tool arg needed across new sessions!)
+        var initResp = given()
+                .header("Authorization", "Bearer " + apiKey)
+                .header("Accept", "application/json, text/event-stream")
+                .contentType(ContentType.JSON)
+                .body(Map.of(
+                        "jsonrpc", "2.0",
+                        "id", 1,
+                        "method", "initialize",
+                        "params", Map.of(
+                                "protocolVersion", "2025-03-26",
+                                "capabilities", Map.of(),
+                                "clientInfo", Map.of("name", "test-client", "version", "1.0")
+                        )
+                ))
+                .when().post("/mcp")
+                .then()
+                .statusCode(200)
+                .extract();
+        String mcpSessionId = initResp.header("Mcp-Session-Id");
+        assertNotNull(mcpSessionId);
+
+        given()
+                .header("Authorization", "Bearer " + apiKey)
+                .header("Mcp-Session-Id", mcpSessionId)
+                .header("Accept", "application/json, text/event-stream")
+                .contentType(ContentType.JSON)
+                .body(Map.of(
+                        "jsonrpc", "2.0",
+                        "id", 2,
+                        "method", "tools/call",
+                        "params", Map.of(
+                                "name", "get_edgerunner_dossier",
+                                "arguments", Map.of()
+                        )
+                ))
+                .when().post("/mcp")
+                .then()
+                .statusCode(200)
+                .body(containsString("Lucy_MCP"));
     }
 }
